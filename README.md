@@ -1,20 +1,16 @@
-# semantic-basic-template
+# semantic-debian-template
 
-This template repository publishes releases from `main`. Stable template tags
-drive automatic propagation to consumers.
+Template for Debian packages with semantic releases and GitHub release assets.
 
-The shared `.github/workflows/semantic.yml` validates pull requests targeting
-`main` and optional `rc`, and runs semantic-release on pushes to those branches.
+## What is included
 
-Maintenance releases run weekly on Mondays at 03:23 UTC and can also be
-triggered manually on `main` using `workflow_dispatch`.
-They publish accumulated production dependency updates using `--maintenance`.
-If no release-worthy changes exist, the run completes without publishing.
-Maintenance and regular releases share the same concurrency group.
+- `.github/workflows/semantic.yml` and `assign-pr.yml` from `semantic-basic-template`.
+- `.github/workflows/debian.yml` builds binary Debian packages on pull requests to `main` and `rc`, and attaches `.deb` files to published GitHub releases.
 
-Configure `SEMANTIC_RELEASE_TOKEN` with a suitable personal access token
-and permissions. The token is required for release jobs and allows
-release-created pushes and tags to trigger downstream GitHub Actions
-workflows.
+## Using the template
 
-The former `release` branch and its automatic synchronization to `main` are no longer supported.
+Provide your own Debian packaging metadata under `debian/` and project sources. The template does not prescribe the source directory layout. Enable the Debian workflow in the generated repository if necessary.
+
+The release workflow validates the Debian changelog version against the release tag (`vX.Y.Z` or `vX.Y.Z-rc.N`, mapped to `X.Y.Z` or `X.Y.Z~rc.N`).
+
+Disable the Debian workflow in the template repository itself, which intentionally contains no package sources.
