@@ -70,6 +70,8 @@ jobs:
           name: debian-packages
           path: artifacts/*.deb
           if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
 
   publish:
     name: Publish
