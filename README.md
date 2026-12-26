@@ -14,3 +14,5 @@ Provide your own Debian packaging metadata under `debian/` and project sources. 
 The release workflow validates the Debian changelog version against the release tag (`vX.Y.Z` or `vX.Y.Z-rc.N`, mapped to `X.Y.Z` or `X.Y.Z~rc.N`).
 
 Disable the Debian workflow in the template repository itself, which intentionally contains no package sources.
+
+<!-- Keep this repository marked as a GitHub template so inherited workflow updates trigger downstream releases. -->
